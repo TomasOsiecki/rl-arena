@@ -25,9 +25,9 @@ class Entity:
             amount (int): The amount of damage to apply.
         """
         if self.defending:
-            amount = amount // 2  # Defense reduces damage by half
+            amount = amount - self.stats.defense  # Defense reduces damage by half
             self.defending = False  # Defense lasts only one turn
-        self.hp = max(0, self.hp - amount)
+        self.hp = self.hp - amount
         print(f"{self.name} takes {amount} damage. HP: {self.hp}/{self.max_hp}")
 
     def heal(self, amount: int):
@@ -49,6 +49,16 @@ class Entity:
 
 
 class Player(Entity):
+    def __init__(self, name: str, max_hp: int, stats: Stats):
+        """
+        Player entity controlled by human input.
+
+        Args:
+            name (str): Player name.
+            max_hp (int): Maximum health points.
+        """
+        super().__init__(name, max_hp, stats)
+
     def choose_action(self, actions: list[str]) -> str:
         """
         Ask the player to choose an action via console input.
@@ -74,7 +84,7 @@ class Player(Entity):
 
 
 class Enemy(Entity):
-    def __init__(self, name: str, max_hp: int, strategy):
+    def __init__(self, name: str, max_hp: int, strategy, stats: Stats):
         """
         Enemy entity controlled by a strategy.
 
@@ -83,7 +93,7 @@ class Enemy(Entity):
             max_hp (int): Maximum health points.
             strategy (EnemyStrategy): Strategy object controlling the enemy.
         """
-        super().__init__(name, max_hp)
+        super().__init__(name, max_hp, stats=stats)
         self.strategy = strategy
 
     def choose_action(self, actions: list[str]) -> str:

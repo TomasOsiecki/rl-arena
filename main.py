@@ -1,5 +1,6 @@
 from game import Game
-from entities import Player, Enemy, Stats
+from stats import Stats
+from entities import Player, Enemy
 from enemy_strategy import SimpleHeuristicStrategy
 
 

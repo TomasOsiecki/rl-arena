@@ -29,26 +29,6 @@ class Turn:
         self.enemy = enemy
         self.actions = actions
 
-    def resolve_action(self, actor, action, target):
-        """
-        Apply the chosen action from actor to target.
-
-        Args:
-            actor: Entity performing the action.
-            action: str, one of "attack", "defend", "heal".
-            target: Entity being affected (if applicable).
-        """
-        if action == "attack":
-            damage = 10
-            target.take_damage(damage)
-        elif action == "heal":
-            heal_amount = 10
-            actor.heal(heal_amount)
-        elif action == "defend":
-            actor.activate_defense()
-        else:
-            print(f"Unknown action: {action}")
-
     def play(self):
         """
         Execute a full turn where both player and enemy choose actions,
