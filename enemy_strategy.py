@@ -3,16 +3,17 @@ import random
 from abc import ABC, abstractmethod
 from entities import Entity
 
+
 class EnemyStrategy(ABC):
     @abstractmethod
     def choose_action(self, enemy: Entity, actions: list[str]) -> str:
         """
         Decide the enemy's action.
-        
+
         Args:
             enemy (Entity): The enemy entity itself.
             actions (list[str]): Available actions.
-        
+
         Returns:
             str: The chosen action.
         """

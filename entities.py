@@ -1,7 +1,9 @@
 # entities.py
+from stats import Stats
+
 
 class Entity:
-    def __init__(self, name: str, max_hp: int):
+    def __init__(self, name: str, max_hp: int, stats: Stats = Stats()):
         """
         Base class for all game entities (Player, Enemy, etc.).
 
@@ -13,6 +15,7 @@ class Entity:
         self.max_hp = max_hp
         self.hp = max_hp
         self.defending = False
+        self.stats = stats
 
     def take_damage(self, amount: int):
         """

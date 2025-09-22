@@ -1,22 +1,24 @@
 from game import Game
-from entities import Player, Enemy
-from enemy_strategy import RandomStrategy
+from entities import Player, Enemy, Stats
+from enemy_strategy import SimpleHeuristicStrategy
 
 
 def main():
-    # Create player
+    # Crear jugador
     player_name = input("Enter your player name: ")
-    player = Player(player_name, max_hp=100)
+    player_stats = Stats(attack=12, heal=8, defense=5)  # Stats personalizables
+    player = Player(player_name, max_hp=100, stats=player_stats)
 
-    # Create enemy with a strategy
+    # Crear enemigo con estrategia y stats
     enemy_name = "Goblin"
-    # Choose a strategy: RandomStrategy() or SimpleHeuristicStrategy()
-    enemy_strategy = RandomStrategy()
-    enemy = Enemy(enemy_name, max_hp=100, strategy=enemy_strategy)
+    enemy_stats = Stats(attack=10, heal=6, defense=4)
+    enemy_strategy = SimpleHeuristicStrategy()
+    enemy = Enemy(enemy_name, max_hp=100, stats=enemy_stats, strategy=enemy_strategy)
 
-    # Create and run the game
+    # Crear y ejecutar el juego
     game = Game(player, enemy)
     game.run()
+
 
 if __name__ == "__main__":
     main()

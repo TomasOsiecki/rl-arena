@@ -34,19 +34,26 @@ turnfight-rl/
 
 ---
 
-## 🧩 Modelo de clases inicial
-- **Entity (abstracta)**  
-  Clase base con atributos y métodos comunes:
-  - `vida`, `vida_max`, `defendiendo`
-  - `recibir_daño()`, `curar()`, `activar_defensa()`
 
-- **Player (hereda de Entity)**  
-  Controlado por el usuario (o por un agente RL).
+### 🔹 Responsabilidad de los módulos
 
-- **Enemy (hereda de Entity)**  
-  Controlado automáticamente con reglas simples o al azar.
+- **entities.py**
+  - Define la clase base `Entity` con puntos de vida, defensa y acciones básicas (`take_damage`, `heal`, `activate_defense`).
+  - Define `Player`, que maneja la elección de acciones del usuario.
+  - Define `Enemy`, que delega la elección de acciones a una estrategia pluggable (`EnemyStrategy`).
 
-- **Game**  
-  Maneja el loop de turnos, chequea el estado del juego y define el ganador.
+- **enemy_strategy.py**
+  - Define la clase abstracta `EnemyStrategy`.
+  - Contiene estrategias concretas como `RandomStrategy` y `SimpleHeuristicStrategy`.
 
----
+- **turn.py**
+  - La clase `Turn` maneja toda la lógica de un solo turno.
+  - Resuelve las acciones del jugador y del enemigo y aplica los efectos correspondientes.
+
+- **game.py**
+  - La clase `Game` gestiona el loop principal del juego.
+  - Utiliza `Turn` para jugar cada turno y verifica las condiciones de victoria.
+
+- **main.py**
+  - Punto de entrada para jugar el juego.
+  - Instancia `Player` y `Enemy` con su estrategia y ejecuta el loop principal del juego.

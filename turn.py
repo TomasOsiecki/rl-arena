@@ -49,20 +49,43 @@ class Turn:
         else:
             print(f"Unknown action: {action}")
 
-    def play_turn(self):
+    def play(self):
         """
-        Execute a full turn: player acts, then enemy acts.
+        Execute a full turn where both player and enemy choose actions,
+        and effects are applied simultaneously, taking into account their stats.
         """
         print("\n--- New Turn ---")
-        # Player chooses action
+
+        # 1️⃣ Both choose actions
         player_action = self.player.choose_action(self.actions)
-        self.resolve_action(self.player, player_action, self.enemy)
-
-        # Check if enemy defeated
-        if self.enemy.hp <= 0:
-            return
-
-        # Enemy chooses action
         enemy_action = self.enemy.choose_action(self.actions)
         print(f"{self.enemy.name} chooses to {enemy_action}")
-        self.resolve_action(self.enemy, enemy_action, self.player)
+
+        # 2️⃣ Activate defense first (reduce incoming damage)
+        if player_action == "defend":
+            self.player.activate_defense()
+            print(f"{self.player.name} is defending this turn!")
+        if enemy_action == "defend":
+            self.enemy.activate_defense()
+            print(f"{self.enemy.name} is defending this turn!")
+
+        # 3️⃣ Apply attacks and healing immediately using Stats
+        # Player's action
+        if player_action == "attack":
+            self.enemy.take_damage(self.player.stats.attack)
+            print(f"{self.player.name} attacks {self.enemy.name} for {self.player.stats.attack} damage!")
+        elif player_action == "heal":
+            self.player.heal(self.player.stats.heal)
+            print(f"{self.player.name} heals for {self.player.stats.heal} HP!")
+
+        # Enemy's action
+        if enemy_action == "attack":
+            self.player.take_damage(self.enemy.stats.attack)
+            print(f"{self.enemy.name} attacks {self.player.name} for {self.enemy.stats.attack} damage!")
+        elif enemy_action == "heal":
+            self.enemy.heal(self.enemy.stats.heal)
+            print(f"{self.enemy.name} heals for {self.enemy.stats.heal} HP!")
+
+        # 4️⃣ Show current HP
+        print(f"{self.player.name}: {self.player.hp}/{self.player.max_hp} HP")
+        print(f"{self.enemy.name}: {self.enemy.hp}/{self.enemy.max_hp} HP")

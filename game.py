@@ -47,7 +47,7 @@ class Game:
         Play a single turn by delegating to Turn class.
         """
         turn = Turn(self.player, self.enemy, self.actions)
-        turn.play_turn()
+        turn.play()
 
     def run(self):
         """
