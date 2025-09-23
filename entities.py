@@ -25,7 +25,7 @@ class Entity:
             amount (int): The amount of damage to apply.
         """
         if self.defending:
-            amount = amount - self.stats.defense  # Defense reduces damage by half
+            amount = amount - self.stats.defense  # Reduce damage by defense stat
             self.defending = False  # Defense lasts only one turn
         self.hp = self.hp - amount
         print(f"{self.name} takes {amount} damage. HP: {self.hp}/{self.max_hp}")
