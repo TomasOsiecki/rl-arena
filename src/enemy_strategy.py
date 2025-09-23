@@ -1,7 +1,7 @@
 # enemy_strategy.py
 import random
 from abc import ABC, abstractmethod
-from entities import Entity
+from src.entities import Entity
 
 
 class EnemyStrategy(ABC):

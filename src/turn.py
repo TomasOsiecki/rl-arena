@@ -1,4 +1,4 @@
-from entities import Player, Enemy
+from src.entities import Player, Enemy
 
 
 class Turn:

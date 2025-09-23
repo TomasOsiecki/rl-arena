@@ -1,6 +1,6 @@
 # game.py
-from turn import Turn
-from entities import Player, Enemy
+from src.turn import Turn
+from src.entities import Player, Enemy
 
 
 class Game:

@@ -1,6 +1,6 @@
 import pytest
-from entities import Entity
-from enemy_strategy import RandomStrategy, SimpleHeuristicStrategy
+from src.entities import Entity
+from src.enemy_strategy import RandomStrategy, SimpleHeuristicStrategy
 
 
 def test_random_strategy(monkeypatch):

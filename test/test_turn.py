@@ -1,7 +1,7 @@
 import pytest
-from entities import Player, Enemy, Stats
-from turn import Turn
-from enemy_strategy import RandomStrategy
+from src.entities import Player, Enemy, Stats
+from src.turn import Turn
+from src.enemy_strategy import RandomStrategy
 
 # ------------------------------
 # Fixtures

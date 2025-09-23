@@ -1,7 +1,7 @@
-from game import Game
-from stats import Stats
-from entities import Player, Enemy
-from enemy_strategy import SimpleHeuristicStrategy
+from src.game import Game
+from src.stats import Stats
+from src.entities import Player, Enemy
+from src.enemy_strategy import SimpleHeuristicStrategy
 
 
 def main():
